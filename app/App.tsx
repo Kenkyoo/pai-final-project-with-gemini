@@ -701,6 +701,29 @@ export default function App() {
         )}
       </section>
 
+      {testUnlocked && testResults && (
+        <section className="card card-highlight" aria-labelledby="conclusion-heading">
+          <h2 id="conclusion-heading">
+            <FaCheckCircle aria-hidden="true" />
+            5. What do these results mean?
+          </h2>
+          <p>
+            <strong>April is still the most likely outcome for spring {TARGET_YEAR}, but March is now a real risk.</strong>{' '}
+            In the most recent {testResults.recent30Count} years ({testResults.recent30Start}–{testResults.recent30End}),{' '}
+            {testResults.recent30AprilCount} of {testResults.recent30Count} (
+            {((testResults.recent30AprilCount / testResults.recent30Count) * 100).toFixed(1)}%) bloomed in April and{' '}
+            {testResults.recent30Count - testResults.recent30AprilCount} bloomed in March.
+          </p>
+          <p>
+            Because the pre-1854 Normal linear model did not anticipate modern warming, its 99.5% prediction for April
+            and its 80% interval (covering only {(testResults.calibration.coverage80 * 100).toFixed(1)}% of test years)
+            were <strong>{testResults.calibration.status}</strong>. My initial guess of{' '}
+            <strong>{Math.round(PRIOR_APRIL_PROB * 100)}% sure it is in April</strong> (in the 80%–87% range) captures
+            today&apos;s uncertainty much better than a near-100% forecast.
+          </p>
+        </section>
+      )}
+
       <footer className="footer">
         Data:{' '}
         <a
