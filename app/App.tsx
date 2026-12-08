@@ -45,6 +45,23 @@ const TARGET_YEAR = 2027;
 const PRIOR_APRIL_PROB = 0.8;
 const Z_80 = 1.28155; // Central 80% Normal interval: +/- 1.28155 sigma
 
+const FALLING_PETALS = [
+  { id: 1, left: '4%', size: 15, duration: '11s', delay: '-2s', sway: 'right' },
+  { id: 2, left: '11%', size: 12, duration: '14s', delay: '-8s', sway: 'left' },
+  { id: 3, left: '18%', size: 17, duration: '12.5s', delay: '-4s', sway: 'right' },
+  { id: 4, left: '26%', size: 13, duration: '15.5s', delay: '-11s', sway: 'left' },
+  { id: 5, left: '34%', size: 16, duration: '10.5s', delay: '-6s', sway: 'right' },
+  { id: 6, left: '42%', size: 12, duration: '13.5s', delay: '-1s', sway: 'left' },
+  { id: 7, left: '51%', size: 18, duration: '12s', delay: '-9s', sway: 'right' },
+  { id: 8, left: '59%', size: 14, duration: '16s', delay: '-5s', sway: 'left' },
+  { id: 9, left: '67%', size: 15, duration: '11.5s', delay: '-10s', sway: 'right' },
+  { id: 10, left: '74%', size: 13, duration: '14.5s', delay: '-3s', sway: 'left' },
+  { id: 11, left: '82%', size: 17, duration: '13s', delay: '-7s', sway: 'right' },
+  { id: 12, left: '89%', size: 12, duration: '15s', delay: '-12s', sway: 'left' },
+  { id: 13, left: '95%', size: 16, duration: '11.8s', delay: '-4.5s', sway: 'left' },
+  { id: 14, left: '22%', size: 14, duration: '13.8s', delay: '-13s', sway: 'right' },
+];
+
 const trainRows = trainRowsRaw as BlossomRow[];
 const lockedTestRows = lockedTestRowsRaw as BlossomRow[];
 
@@ -226,6 +243,7 @@ export default function App() {
   const [slopePerCentury, setSlopePerCentury] = useState<number>(trainMLE.slopePerCentury);
   const [sigma, setSigma] = useState<number>(trainMLE.sigma);
   const [testUnlocked, setTestUnlocked] = useState<boolean>(false);
+  const [showPetals, setShowPetals] = useState<boolean>(true);
 
   const trainScore = useMemo(
     () => computeScore(trainRows, mu1850, slopePerCentury, sigma),
@@ -301,6 +319,24 @@ export default function App() {
 
   return (
     <main className="page">
+      {showPetals && (
+        <div className="petal-layer" aria-hidden="true">
+          {FALLING_PETALS.map(petal => (
+            <span
+              key={petal.id}
+              className={`petal ${petal.sway === 'right' ? 'petal-sway-right' : 'petal-sway-left'}`}
+              style={{
+                left: petal.left,
+                width: petal.size,
+                height: Math.round(petal.size * 0.78),
+                animationDuration: petal.duration,
+                animationDelay: petal.delay,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
       <header className="hero-card">
         <div className="hero-text">
           <div className="badge-row">
@@ -314,6 +350,14 @@ export default function App() {
             <span className="badge badge-neutral">
               Locked test: {lockedTestRows.length} years ({lockedTestRows[0].year}–{lockedTestRows[lockedTestRows.length - 1].year})
             </span>
+            <button
+              type="button"
+              className="petal-toggle"
+              aria-pressed={showPetals}
+              onClick={() => setShowPetals(prev => !prev)}
+            >
+              {showPetals ? 'Falling petals: On' : 'Falling petals: Off'}
+            </button>
           </div>
           <h1>When will Kyoto&apos;s cherry trees bloom next spring?</h1>
           <p className="subtitle">
