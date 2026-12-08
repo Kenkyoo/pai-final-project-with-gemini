@@ -14,4 +14,5 @@
 - Removed the example `app/flips.json` file, wrote the Normal linear-trend model story, and built `app/App.tsx` and `app/App.css` with interactive parameter sliders, training score ($\log_{10}$ likelihood), 2027 prediction, locked test set reveal button, calibration (average gap) check, and final conclusion section.
 - Drafted `writeup/WRITEUP-DRAFT.md` (following `writeup/WRITEUP-TEMPLATE.md`) and `video/VIDEO-SCRIPT-DRAFT.md` (following `video/VIDEO-SCRIPT.md`).
 - Redesigned the frontend with a Kyoto cherry blossom ("sakura") visual theme in `app/App.css` and `app/App.tsx`, generated `app/kyoto-blossoms.jpg` via the image-generator subagent, created `app/sakura-emblem.svg`, and added a gentle falling cherry-blossom petals CSS animation with an accessible On/Off toggle.
+- Updated `README.md` with the project summary, model results, local run commands, and the `app/kyoto-blossoms.jpg` banner image.
 - Updated `SOURCES.md` and `AI-NOTES.md`.

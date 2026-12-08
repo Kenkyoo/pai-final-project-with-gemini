@@ -1,56 +1,50 @@
-# Probability for AI final project starter bundle
+# When will Kyoto's cherry trees bloom next spring?
 
-This folder has templates and instructions for your final project. You can use it with any AI tool.
+![Illustrated Kyoto cherry blossom branches (Prunus jamasakura)](app/kyoto-blossoms.jpg)
 
-**Is the final project optional?** Yes, it's optional. Finishing it adds a gold star to your certificate that links to your project, and it can also make up one missed section.
+Final project for Stanford's **Probability for AI** online course. This interactive React app models the historical peak cherry blossom dates of *Prunus jamasakura* in Kyoto, Japan, predicts the spring **2027** bloom window, and tests the model against a chronologically **locked test set**.
 
-## What you submit
+## Question & prior guess
 
-1. A thumbnail. This is one 16:9 picture of at least 640 × 360 pixels, like
-   the ones on YouTube, and every project needs one. Start from
-   `thumbnail/thumbnail-template.png`, or the `.svg` beside it.
-2. A 60-second video about your project. Plan it with
-   `video/VIDEO-SCRIPT.md`. If you're under 18, don't make a video.
-3. A PDF writeup of at most two pages, or a website. Start the writeup from
-   `writeup/WRITEUP-TEMPLATE.md`, and build a website in the `app/` folder.
+- **Question:** What day of the year will peak cherry blossom occur in Kyoto in spring 2027, and what is the probability it falls in **April** (day 91 or later)?
+- **Guess before looking:** **80% sure** peak cherry blossom next spring (2027) will be in April.
 
-Read `AI-POLICY.md` before you start.
+## Data & locked test set
 
-## If you build with a coding agent
+- **Source:** [Our World in Data — Day of the year with peak cherry tree blossom in Kyoto, Japan](https://ourworldindata.org/grapher/date-of-the-peak-cherry-tree-blossom-in-kyoto), compiled originally by Yasuyuki Aono and Genki Katata (CC BY 4.0). See [`SOURCES.md`](./SOURCES.md) for full details.
+- **Chronological split (80% / 20% before exploring the data):**
+  - `app/kyoto-train.json`: **670 years** (`812–1853`) used to explore and fit parameters.
+  - `app/kyoto-test-locked.json`: **168 years** (`1854–2026`) kept as a **locked test set** and opened once at the end.
 
-Coding agents (Claude Code, Codex, Antigravity, OpenCode, Qwen Code, Cursor
-or Copilot) read `AGENTS.md` (or `CLAUDE.md`, `GEMINI.md` or `QWEN.md`, which
-point to it) on their own. It tells your agent the rules your website must
-follow and how to work with you. Open this folder in your tool and say what
-you want to build.
+## Probability model & results
 
-## If you build in a chat app
+- **Model story:** Each year $t$, the peak blossom day follows a **Normal** distribution around a linear trend over time:
+  $$\text{Day}(t) \sim \text{Normal}(\mu(t), \sigma^2), \qquad \mu(t) = \mu_{1850} + \frac{b}{100}(t - 1850)$$
+- **Training fit (`812–1853`):** $\mu_{1850} = 106.4$, slope $b = +0.30$ days/century, $\sigma = 6.4$ days; training score $= -951.8$ ($\log_{10}$ likelihood, average $-1.421$/year), predicting day `106.9` (April 17, 2027) and `99.5%` probability of April.
+- **Locked test evaluation (`1854–2026`):** Test score $= -263.1$ (average $-1.566$/year), calibration **average gap** $= 3.3$ percentage points (`11.3 pp` in `1985–2026`), and 80% interval coverage $= 66.1\%$ (**overconfident**). In the most recent 30 years (`1997–2026`), peak bloom averaged **day 94.2 (April 4)** with **26 of 30 (86.7%)** in April and 4 in March.
+- **Conclusion:** April remains the most likely outcome for spring 2027, **but March is now a real risk**, making an ~80%–87% probability far more realistic than a near-100% forecast.
 
-Chat apps, such as Gemini with Canvas, ChatGPT, Claude, DeepSeek or Kimi,
-don't read files from this folder. Paste the box in `PROMPT.md` into your
-first message instead.
+## Run locally & check rules
 
-## Check your website
+```bash
+npm install
+npm run dev
+```
 
-Your website must pass the course's checks before it can be published (see
-`AGENTS.md`, "Rules the website must follow").
+Verify all course upload rules for `app/`:
 
-- If you have Node.js, run `node tools/check.mjs` in this folder. It lists
-  anything to fix, by file and line. To preview the site, run `npm install`
-  once, then `npm run dev`.
-- If you don't have Node.js, upload your `app/` folder in the website part of
-  the submit form. The form checks the rules and shows your site running.
+```bash
+node tools/check.mjs
+```
 
-## What's in here
+## Project files
 
-| Path | What it is |
+| Path | Description |
 | --- | --- |
-| `app/` | Your website. `App.tsx` is a small example to replace. |
-| `AGENTS.md` | Instructions for your AI agent. |
-| `PROMPT.md` | The same rules, to paste into a chat app. |
-| `AI-POLICY.md` | The AI policy for your project. |
-| `AI-NOTES.md` | A running list of what your AI did and what you did. |
-| `SOURCES.md` | Where every dataset came from, and its license. |
-| `tools/check.mjs` | Checks your website against the rules. |
-| `writeup/`, `thumbnail/`, `video/` | Templates for the other things you submit. |
-| `package.json`, `index.html`, `dev/`, `vite.config.js` | For the local preview only. |
+| `app/` | Interactive website (`App.tsx`, `App.css`, datasets, and cherry blossom artwork). |
+| `SOURCES.md` | Data and artwork citations and licenses. |
+| `AI-NOTES.md` | Running record of student decisions and AI assistance (see `AI-POLICY.md`). |
+| `writeup/WRITEUP-DRAFT.md` | Draft 2-page PDF writeup based on `writeup/WRITEUP-TEMPLATE.md`. |
+| `video/VIDEO-SCRIPT-DRAFT.md` | 60-second video script based on `video/VIDEO-SCRIPT.md`. |
+| `thumbnail/` | 16:9 thumbnail templates for submission. |
+| `tools/check.mjs` | Local validator for the `app/` upload rules. |
