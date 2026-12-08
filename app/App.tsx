@@ -13,6 +13,8 @@ import {
 import { FaCalendarAlt, FaChartLine, FaCheckCircle, FaLock, FaLockOpen, FaSlidersH } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import './App.css';
+import kyotoBlossoms from './kyoto-blossoms.jpg';
+import sakuraEmblem from './sakura-emblem.svg';
 import trainRowsRaw from './kyoto-train.json';
 import lockedTestRowsRaw from './kyoto-test-locked.json';
 
@@ -299,29 +301,42 @@ export default function App() {
 
   return (
     <main className="page">
-      <header className="hero">
-        <div className="badge-row">
-          <span className="badge">
-            <FaCalendarAlt aria-hidden="true" />
-            Spring {TARGET_YEAR} Prediction
-          </span>
-          <span className="badge badge-neutral">
-            Train: {trainRows.length} years ({trainRows[0].year}–{trainRows[trainRows.length - 1].year})
-          </span>
-          <span className="badge badge-neutral">
-            Locked test: {lockedTestRows.length} years ({lockedTestRows[0].year}–{lockedTestRows[lockedTestRows.length - 1].year})
-          </span>
+      <header className="hero-card">
+        <div className="hero-text">
+          <div className="badge-row">
+            <span className="badge">
+              <FaCalendarAlt aria-hidden="true" />
+              Spring {TARGET_YEAR} Prediction
+            </span>
+            <span className="badge badge-neutral">
+              Train: {trainRows.length} years ({trainRows[0].year}–{trainRows[trainRows.length - 1].year})
+            </span>
+            <span className="badge badge-neutral">
+              Locked test: {lockedTestRows.length} years ({lockedTestRows[0].year}–{lockedTestRows[lockedTestRows.length - 1].year})
+            </span>
+          </div>
+          <h1>When will Kyoto&apos;s cherry trees bloom next spring?</h1>
+          <p className="subtitle">
+            A Normal linear-trend probability model built on Kyoto&apos;s historical peak cherry blossom dates
+            (<em>Prunus jamasakura</em>), predicting spring {TARGET_YEAR} and testing against a locked modern test set.
+          </p>
         </div>
-        <h1>When will Kyoto&apos;s cherry trees bloom next spring?</h1>
-        <p className="subtitle">
-          A Normal linear-trend probability model built on Kyoto&apos;s historical peak cherry blossom dates
-          (<em>Prunus jamasakura</em>), predicting spring {TARGET_YEAR} and testing against a locked modern test set.
-        </p>
+
+        <figure className="hero-media">
+          <img
+            className="hero-image"
+            src={kyotoBlossoms}
+            alt="Illustrated Kyoto cherry blossom branches (Prunus jamasakura) in soft pink bloom on warm cream paper"
+          />
+          <figcaption className="hero-figcaption">
+            <em>Prunus jamasakura</em> — Kyoto mountain cherry blossoms
+          </figcaption>
+        </figure>
       </header>
 
       <section className="card card-highlight" aria-labelledby="guess-heading">
         <h2 id="guess-heading">
-          <FaCheckCircle aria-hidden="true" />
+          <img className="section-emblem" src={sakuraEmblem} alt="Cherry blossom emblem" />
           1. The question &amp; my guess before looking
         </h2>
         <div className="grid-two">
@@ -332,7 +347,7 @@ export default function App() {
               probability it falls in <strong>April</strong> (day 91 or later)?
             </p>
           </div>
-          <div className="stat-box">
+          <div className="stat-box stat-box-sage">
             <div className="stat-label">My guess before looking at the data</div>
             <div className="stat-value stat-value-accent">{Math.round(PRIOR_APRIL_PROB * 100)}% sure it is in April</div>
             <p className="stat-note">
@@ -484,90 +499,92 @@ export default function App() {
           </div>
         </div>
 
-        <div
-          className="chart-wrap"
-          role="img"
-          aria-label={`Scatter plot of Kyoto peak cherry blossom day from 812 to 2027 with the Normal model mean line and 80 percent interval band`}
-        >
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={chartData} margin={{ top: 12, right: 20, bottom: 28, left: 16 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis
-                dataKey="year"
-                type="number"
-                domain={[800, 2035]}
-                tick={{ fontSize: 16, fill: '#1f2937' }}
-                label={{ value: 'Year', position: 'insideBottom', offset: -18, fontSize: 16, fill: '#1f2937' }}
-              />
-              <YAxis
-                domain={[75, 130]}
-                tick={{ fontSize: 16, fill: '#1f2937' }}
-                label={{
-                  value: 'Day of year',
-                  angle: -90,
-                  position: 'insideLeft',
-                  fontSize: 16,
-                  fill: '#1f2937',
-                }}
-              />
-              <Tooltip
-                contentStyle={{ fontSize: 16 }}
-                formatter={(value: unknown, name: unknown) => {
-                  const num = Number(value);
-                  return Number.isFinite(num) ? [num.toFixed(1), String(name)] : [String(value), String(name)];
-                }}
-                labelFormatter={label => `Year ${label}`}
-              />
-              <ReferenceLine
-                y={90.5}
-                stroke="#0f766e"
-                strokeWidth={2}
-                strokeDasharray="6 4"
-                label={{ value: 'April 1 (day 91)', position: 'insideTopLeft', fill: '#0f766e', fontSize: 16 }}
-              />
-              <Line
-                dataKey="upper80"
-                stroke="#9d174d"
-                strokeDasharray="4 4"
-                strokeWidth={1.5}
-                dot={false}
-                isAnimationActive={false}
-                name="80% upper bound"
-              />
-              <Line
-                dataKey="lower80"
-                stroke="#9d174d"
-                strokeDasharray="4 4"
-                strokeWidth={1.5}
-                dot={false}
-                isAnimationActive={false}
-                name="80% lower bound"
-              />
-              <Line
-                dataKey="modelMean"
-                stroke="#831843"
-                strokeWidth={3}
-                dot={false}
-                isAnimationActive={false}
-                name="Model mean μ(t)"
-              />
-              <Scatter
-                dataKey="trainDay"
-                fill="#64748b"
-                fillOpacity={0.55}
-                isAnimationActive={false}
-                name="Training years (812–1853)"
-              />
-              {testUnlocked && (
-                <Scatter
-                  dataKey="testDay"
-                  fill="#db2777"
-                  isAnimationActive={false}
-                  name="Locked test years (1854–2026)"
+        <div className="chart-frame">
+          <div
+            className="chart-wrap"
+            role="img"
+            aria-label={`Scatter plot of Kyoto peak cherry blossom day from 812 to 2027 with the Normal model mean line and 80 percent interval band`}
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={chartData} margin={{ top: 12, right: 20, bottom: 28, left: 16 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f0dbe5" />
+                <XAxis
+                  dataKey="year"
+                  type="number"
+                  domain={[800, 2035]}
+                  tick={{ fontSize: 16, fill: '#1f1722' }}
+                  label={{ value: 'Year', position: 'insideBottom', offset: -18, fontSize: 16, fill: '#1f1722' }}
                 />
-              )}
-            </ComposedChart>
-          </ResponsiveContainer>
+                <YAxis
+                  domain={[75, 130]}
+                  tick={{ fontSize: 16, fill: '#1f1722' }}
+                  label={{
+                    value: 'Day of year',
+                    angle: -90,
+                    position: 'insideLeft',
+                    fontSize: 16,
+                    fill: '#1f1722',
+                  }}
+                />
+                <Tooltip
+                  contentStyle={{ fontSize: 16, borderColor: '#f3bfd6', borderRadius: 10 }}
+                  formatter={(value: unknown, name: unknown) => {
+                    const num = Number(value);
+                    return Number.isFinite(num) ? [num.toFixed(1), String(name)] : [String(value), String(name)];
+                  }}
+                  labelFormatter={label => `Year ${label}`}
+                />
+                <ReferenceLine
+                  y={90.5}
+                  stroke="#0f766e"
+                  strokeWidth={2}
+                  strokeDasharray="6 4"
+                  label={{ value: 'April 1 (day 91)', position: 'insideTopLeft', fill: '#0f766e', fontSize: 16 }}
+                />
+                <Line
+                  dataKey="upper80"
+                  stroke="#9d174d"
+                  strokeDasharray="4 4"
+                  strokeWidth={1.5}
+                  dot={false}
+                  isAnimationActive={false}
+                  name="80% upper bound"
+                />
+                <Line
+                  dataKey="lower80"
+                  stroke="#9d174d"
+                  strokeDasharray="4 4"
+                  strokeWidth={1.5}
+                  dot={false}
+                  isAnimationActive={false}
+                  name="80% lower bound"
+                />
+                <Line
+                  dataKey="modelMean"
+                  stroke="#831843"
+                  strokeWidth={3}
+                  dot={false}
+                  isAnimationActive={false}
+                  name="Model mean μ(t)"
+                />
+                <Scatter
+                  dataKey="trainDay"
+                  fill="#64748b"
+                  fillOpacity={0.55}
+                  isAnimationActive={false}
+                  name="Training years (812–1853)"
+                />
+                {testUnlocked && (
+                  <Scatter
+                    dataKey="testDay"
+                    fill="#db2777"
+                    isAnimationActive={false}
+                    name="Locked test years (1854–2026)"
+                  />
+                )}
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
         <div className="legend-row" aria-label="Chart legend">
@@ -725,15 +742,18 @@ export default function App() {
       )}
 
       <footer className="footer">
-        Data:{' '}
-        <a
-          href="https://ourworldindata.org/grapher/date-of-the-peak-cherry-tree-blossom-in-kyoto"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Our World in Data — Day of the year with peak cherry tree blossom in Kyoto, Japan
-        </a>{' '}
-        (Aono and Kazui 2008; Aono and Saito 2010; Katata 2026), processed by Our World in Data (CC BY 4.0).
+        <img className="section-emblem" src={sakuraEmblem} alt="Cherry blossom emblem" />
+        <div>
+          Data:{' '}
+          <a
+            href="https://ourworldindata.org/grapher/date-of-the-peak-cherry-tree-blossom-in-kyoto"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Our World in Data — Day of the year with peak cherry tree blossom in Kyoto, Japan
+          </a>{' '}
+          (Aono and Kazui 2008; Aono and Saito 2010; Katata 2026), processed by Our World in Data (CC BY 4.0).
+        </div>
       </footer>
     </main>
   );

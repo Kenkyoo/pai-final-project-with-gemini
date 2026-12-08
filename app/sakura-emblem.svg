@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Cherry blossom flower emblem</title>
+  <g transform="translate(60,60)">
+    <g transform="rotate(0)">
+      <path d="M0,-8 C-14,-22 -18,-46 -5,-54 L0,-46 L5,-54 C18,-46 14,-22 0,-8 Z" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.8"/>
+    </g>
+    <g transform="rotate(72)">
+      <path d="M0,-8 C-14,-22 -18,-46 -5,-54 L0,-46 L5,-54 C18,-46 14,-22 0,-8 Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.8"/>
+    </g>
+    <g transform="rotate(144)">
+      <path d="M0,-8 C-14,-22 -18,-46 -5,-54 L0,-46 L5,-54 C18,-46 14,-22 0,-8 Z" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.8"/>
+    </g>
+    <g transform="rotate(216)">
+      <path d="M0,-8 C-14,-22 -18,-46 -5,-54 L0,-46 L5,-54 C18,-46 14,-22 0,-8 Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.8"/>
+    </g>
+    <g transform="rotate(288)">
+      <path d="M0,-8 C-14,-22 -18,-46 -5,-54 L0,-46 L5,-54 C18,-46 14,-22 0,-8 Z" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.8"/>
+    </g>
+    <circle cx="0" cy="0" r="10" fill="#831843"/>
+    <circle cx="-4" cy="-5" r="2.2" fill="#fde68a"/>
+    <circle cx="5" cy="-3" r="2.2" fill="#fde68a"/>
+    <circle cx="3" cy="5" r="2.2" fill="#fde68a"/>
+    <circle cx="-5" cy="4" r="2.2" fill="#fde68a"/>
+    <circle cx="0" cy="-7" r="2" fill="#fde68a"/>
+  </g>
+</svg>

@@ -13,4 +13,5 @@
 - Downloaded the Kyoto cherry blossom dataset and metadata from Our World in Data, removed missing-value rows (leaving 838 valid years from 812 to 2026), and split them chronologically into `app/kyoto-train.json` (670 years, 812–1853) and `app/kyoto-test-locked.json` (168 years, 1854–2026) without inspecting the test-set outcomes during model setup.
 - Removed the example `app/flips.json` file, wrote the Normal linear-trend model story, and built `app/App.tsx` and `app/App.css` with interactive parameter sliders, training score ($\log_{10}$ likelihood), 2027 prediction, locked test set reveal button, calibration (average gap) check, and final conclusion section.
 - Drafted `writeup/WRITEUP-DRAFT.md` (following `writeup/WRITEUP-TEMPLATE.md`) and `video/VIDEO-SCRIPT-DRAFT.md` (following `video/VIDEO-SCRIPT.md`).
+- Redesigned the frontend with a Kyoto cherry blossom ("sakura") visual theme in `app/App.css` and `app/App.tsx`, generated `app/kyoto-blossoms.jpg` via the image-generator subagent, and created `app/sakura-emblem.svg`.
 - Updated `SOURCES.md` and `AI-NOTES.md`.
